@@ -1,0 +1,1489 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="HERCEGOVINA Mostar - profesionalno autolakiranje, limarija, poliranje i obnova vozila.">
+<title>HERCEGOVINA | Autolakirer i limarija Mostar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#d10e24;
+  --red2:#ff2439;
+  --gold:#c9a052;
+  --black:#08090b;
+  --panel:#111318;
+  --white:#f4f4f4;
+  --muted:#9a9da5;
+  --line:#292c32;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body {
+  width:100%;
+  height:100%;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  overflow:hidden;
+}
+
+button,a {
+  font-family:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* POZADINA */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background:
+    radial-gradient(ellipse at 85% 15%,#8d0c1a 0,transparent 35%),
+    radial-gradient(ellipse at 5% 90%,#4c1118 0,transparent 30%);
+  z-index:-1;
+}
+
+/* ZAGLAVLJE */
+
+header {
+  height:88px;
+  width:100%;
+  padding:0 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#08090bf2;
+  border-bottom:1px solid #302d2b;
+  position:relative;
+  z-index:20;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:260px;
+}
+
+.logo-symbol {
+  font:900 42px 'Oswald',sans-serif;
+  color:var(--red);
+  font-style:italic;
+  transform:skew(-12deg);
+}
+
+.logo-name {
+  font:700 clamp(22px,3vw,35px) 'Oswald',sans-serif;
+  font-style:italic;
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.logo-name span {
+  color:var(--red);
+}
+
+.logo-sub {
+  color:var(--gold);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-top:6px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav button {
+  background:none;
+  border:0;
+  color:#aaa;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:12px 0;
+  position:relative;
+  transition:.3s;
+}
+
+nav button::after {
+  content:"";
+  position:absolute;
+  height:3px;
+  bottom:0;
+  left:0;
+  width:0;
+  background:var(--red);
+  box-shadow:0 0 12px var(--red);
+  transition:.3s;
+}
+
+nav button:hover,
+nav button.active {
+  color:white;
+}
+
+nav button.active::after,
+nav button:hover::after {
+  width:100%;
+}
+
+.header-contact {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--gold);
+  padding:12px 17px;
+  font:600 17px 'Oswald',sans-serif;
+  color:var(--gold);
+  transform:skew(-8deg);
+  white-space:nowrap;
+}
+
+.header-contact span {
+  transform:skew(8deg);
+}
+
+/* GLAVNI EKRAN */
+
+main {
+  height:calc(100dvh - 88px);
+  position:relative;
+}
+
+.page {
+  position:absolute;
+  inset:0;
+  padding:35px 5% 65px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  display:none;
+  scrollbar-width:thin;
+  scrollbar-color:var(--red) #111;
+}
+
+.page.active {
+  display:block;
+  animation:pageIn .45s ease both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.page::-webkit-scrollbar {
+  width:5px;
+}
+
+.page::-webkit-scrollbar-thumb {
+  background:var(--red);
+}
+
+/* NASLOVNA */
+
+.home-layout {
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.hero {
+  flex:1;
+  display:grid;
+  grid-template-columns:.85fr 1.5fr;
+  align-items:center;
+  gap:25px;
+  min-height:420px;
+}
+
+.hero-copy {
+  position:relative;
+  z-index:3;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.hero h1 {
+  font:700 clamp(48px,6.5vw,91px)/.98 'Oswald',sans-serif;
+  text-transform:uppercase;
+  font-style:italic;
+  letter-spacing:-1px;
+}
+
+.hero h1 .red {
+  color:var(--red);
+}
+
+.hero h1 .silver {
+  color:#ddd;
+  text-shadow:2px 3px 0 #555;
+}
+
+.hero-description {
+  max-width:430px;
+  margin:20px 0 25px;
+  font-size:12px;
+  line-height:1.9;
+  color:#b5b5b5;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:14px 23px;
+  background:var(--red);
+  color:white;
+  border:1px solid var(--red);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.2px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:#990a1b;
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px #d10e243d;
+}
+
+.btn-gold {
+  background:transparent;
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.btn-gold:hover {
+  background:var(--gold);
+  color:#08090b;
+}
+
+/* AUTOMOBIL - BEFORE / AFTER */
+
+.car-stage {
+  width:100%;
+  height:clamp(250px,34vw,430px);
+  position:relative;
+  overflow:hidden;
+  background:#101115;
+  border:1px solid #454047;
+  box-shadow:0 15px 50px #000;
+  isolation:isolate;
+}
+
+.car-photo {
+  position:absolute;
+  inset:0;
+  background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90');
+  background-size:cover;
+  background-position:center;
+}
+
+.car-before {
+  filter:grayscale(1) brightness(.58) contrast(.85);
+  clip-path:inset(0 50% 0 0);
+}
+
+.car-after {
+  filter:saturate(1.35) brightness(1.08) contrast(1.12);
+  clip-path:inset(0 0 0 50%);
+}
+
+.damage {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background:
+    repeating-linear-gradient(
+      165deg,
+      transparent 0 25px,
+      #ffffff65 26px,
+      transparent 28px 45px
+    ),
+    repeating-linear-gradient(
+      12deg,
+      transparent 0 55px,
+      #111 56px,
+      transparent 58px 80px
+    );
+  clip-path:inset(0 50% 0 0);
+}
+
+.split-line {
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:var(--red2);
+  box-shadow:0 0 15px var(--red2),0 0 35px var(--red);
+  transform:translateX(-50%);
+  z-index:5;
+  pointer-events:none;
+}
+
+.split-handle {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:48px;
+  height:48px;
+  transform:translate(-50%,-50%);
+  border:2px solid white;
+  background:var(--red);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  color:white;
+  box-shadow:0 0 25px var(--red);
+}
+
+.slider {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  z-index:10;
+  cursor:ew-resize;
+}
+
+.side-label {
+  position:absolute;
+  bottom:14px;
+  padding:10px 13px;
+  background:#08090be8;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  z-index:6;
+}
+
+.side-label.before-label {
+  left:12px;
+}
+
+.side-label.after-label {
+  right:12px;
+  color:var(--gold);
+}
+
+.car-caption {
+  position:absolute;
+  top:15px;
+  left:15px;
+  padding:8px 11px;
+  background:#08090bc9;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  z-index:6;
+}
+
+.hero-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0;
+  margin-top:20px;
+  border-top:1px solid #363034;
+  border-bottom:1px solid #363034;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#aaa;
+}
+
+.hero-bottom strong {
+  color:var(--gold);
+}
+
+/* TRAKA USLUGA */
+
+.service-strip {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.strip-card {
+  min-height:130px;
+  position:relative;
+  overflow:hidden;
+  background:#15171b;
+  border:1px solid #35343a;
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  transition:.3s;
+}
+
+.strip-card:hover {
+  border-color:var(--red);
+  transform:translateY(-4px);
+}
+
+.strip-card img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.35;
+  transition:.4s;
+}
+
+.strip-card:hover img {
+  opacity:.65;
+  transform:scale(1.07);
+}
+
+.strip-card div {
+  position:relative;
+  z-index:2;
+}
+
+.strip-card b {
+  color:var(--gold);
+  font:700 25px 'Oswald',sans-serif;
+}
+
+.strip-card h3 {
+  font:600 16px 'Oswald',sans-serif;
+  margin-top:5px;
+}
+
+.strip-card p {
+  color:#c3c3c3;
+  font-size:9px;
+  margin-top:5px;
+}
+
+/* ZAJEDNIČKI NASLOVI */
+
+.section-title {
+  margin-bottom:32px;
+}
+
+.section-title .eyebrow {
+  margin-bottom:10px;
+}
+
+.section-title h2 {
+  font:700 clamp(38px,5vw,65px)/1 'Oswald',sans-serif;
+  font-style:italic;
+}
+
+.section-title h2 span {
+  color:var(--red);
+}
+
+.section-title p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+/* USLUGE */
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.service-card {
+  min-height:200px;
+  background:linear-gradient(145deg,#1b1d22,#0e1013);
+  border:1px solid #33353b;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.service-card:hover {
+  border-color:var(--red);
+  transform:translateY(-5px);
+}
+
+.service-card .number {
+  font:700 37px 'Oswald',sans-serif;
+  color:var(--gold);
+}
+
+.service-card h3 {
+  font:600 21px 'Oswald',sans-serif;
+  margin:15px 0 9px;
+}
+
+.service-card p {
+  color:#a5a7ac;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.service-card::after {
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  border:1px solid #ffffff12;
+  transform:rotate(45deg);
+  right:-55px;
+  bottom:-65px;
+}
+
+/* GALERIJA */
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.gallery-card {
+  height:230px;
+  position:relative;
+  overflow:hidden;
+  background:#16181d;
+  border:1px solid #38383d;
+}
+
+.gallery-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.65);
+  transition:.5s;
+}
+
+.gallery-card:hover img {
+  transform:scale(1.08);
+  filter:brightness(1);
+}
+
+.gallery-card span {
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  padding:20px 14px 14px;
+  background:linear-gradient(transparent,#000e);
+  font:600 19px 'Oswald',sans-serif;
+}
+
+/* O NAMA */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about-image {
+  min-height:350px;
+  background:
+    linear-gradient(#0002,#0008),
+    url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85') center/cover;
+  border:1px solid #39363a;
+  position:relative;
+}
+
+.about-image::after {
+  content:"HERCEGOVINA";
+  position:absolute;
+  bottom:18px;
+  left:18px;
+  font:700 35px 'Oswald',sans-serif;
+  font-style:italic;
+  color:white;
+}
+
+.about-content h3 {
+  font:700 34px 'Oswald',sans-serif;
+  margin-bottom:18px;
+}
+
+.about-content h3 span {
+  color:var(--red);
+}
+
+.about-content p {
+  color:#aeb0b5;
+  font-size:12px;
+  line-height:2;
+  margin-bottom:22px;
+}
+
+.quality-list {
+  display:grid;
+  gap:16px;
+}
+
+.quality {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:13px;
+  background:#14161a;
+  border-left:3px solid var(--red);
+}
+
+.quality strong {
+  color:var(--gold);
+  font:700 24px 'Oswald',sans-serif;
+}
+
+.quality span {
+  font-size:11px;
+  font-weight:700;
+}
+
+/* KONTAKT */
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.contact-card {
+  padding:30px;
+  background:linear-gradient(140deg,#191b20,#0e1013);
+  border:1px solid #36383e;
+}
+
+.contact-card h3 {
+  font:600 28px 'Oswald',sans-serif;
+  margin-bottom:20px;
+}
+
+.contact-row {
+  padding:17px 0;
+  border-bottom:1px solid #33353b;
+}
+
+.contact-row small {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+
+.contact-row strong {
+  font-size:14px;
+}
+
+.contact-buttons {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.contact-note {
+  color:#a5a7ac;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* FOOTER */
+
+.page-footer {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:30px;
+  padding:17px 0 5px;
+  border-top:1px solid #333;
+  color:#777;
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.page-footer strong {
+  color:var(--gold);
+}
+
+/* MOBILNI UREĐAJI */
+
+@media(max-width:900px) {
+  header {
+    padding:0 3%;
+  }
+
+  nav {
+    gap:13px;
+  }
+
+  nav button {
+    font-size:9px;
+  }
+
+  .logo {
+    min-width:210px;
+  }
+
+  .header-contact {
+    font-size:14px;
+    padding:10px;
+  }
+
+  .hero {
+    grid-template-columns:.8fr 1.2fr;
+  }
+
+  .hero h1 {
+    font-size:clamp(43px,6vw,70px);
+  }
+}
+
+@media(max-width:650px) {
+  header {
+    height:75px;
+    padding:0 4%;
+  }
+
+  .logo {
+    min-width:0;
+    gap:7px;
+  }
+
+  .logo-symbol {
+    font-size:34px;
+  }
+
+  .logo-name {
+    font-size:22px;
+  }
+
+  .logo-sub {
+    font-size:7px;
+    letter-spacing:2px;
+  }
+
+  .header-contact {
+    font-size:13px;
+    padding:9px 10px;
+  }
+
+  main {
+    height:calc(100dvh - 75px);
+  }
+
+  nav {
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    height:48px;
+    padding:0 4%;
+    background:#0b0c0ff5;
+    border-bottom:1px solid #292b30;
+    justify-content:space-between;
+    gap:5px;
+  }
+
+  nav button {
+    font-size:8px;
+    letter-spacing:.3px;
+    padding:16px 0;
+  }
+
+  .page {
+    padding:65px 4% 35px;
+  }
+
+  .hero {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    gap:22px;
+    min-height:auto;
+  }
+
+  .hero-copy {
+    order:1;
+  }
+
+  .hero h1 {
+    font-size:clamp(48px,12vw,72px);
+  }
+
+  .hero-description {
+    margin:13px 0 17px;
+    font-size:11px;
+  }
+
+  .car-stage {
+    order:2;
+    height:240px;
+  }
+
+  .hero-bottom {
+    font-size:7px;
+    margin-top:16px;
+    letter-spacing:1px;
+  }
+
+  .service-strip {
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+  }
+
+  .strip-card {
+    min-height:125px;
+    padding:13px;
+  }
+
+  .strip-card h3 {
+    font-size:15px;
+  }
+
+  .services-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+  }
+
+  .service-card {
+    padding:17px 13px;
+    min-height:175px;
+  }
+
+  .service-card h3 {
+    font-size:17px;
+  }
+
+  .service-card p {
+    font-size:10px;
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+  }
+
+  .gallery-card {
+    height:155px;
+  }
+
+  .gallery-card span {
+    font-size:15px;
+    padding:13px 9px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+
+  .about-image {
+    min-height:220px;
+  }
+
+  .about-content h3 {
+    font-size:29px;
+  }
+
+  .contact-card {
+    padding:21px;
+  }
+
+  .page-footer {
+    font-size:7px;
+    letter-spacing:.5px;
+  }
+}
+
+@media(max-width:370px) {
+  .logo-name {
+    font-size:18px;
+  }
+
+  .header-contact {
+    font-size:11px;
+    padding:8px;
+  }
+
+  nav button {
+    font-size:7px;
+  }
+
+  .hero h1 {
+    font-size:45px;
+  }
+
+  .services-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a class="logo" href="#" onclick="showPage('home');return false;">
+    <div class="logo-symbol">///</div>
+    <div>
+      <div class="logo-name">HERCEGOVINA<span>.</span></div>
+      <div class="logo-sub">AUTOLAKIRER I LIMARIJA</div>
+    </div>
+  </a>
+
+  <nav>
+    <button class="active" data-page="home" onclick="showPage('home')">POČETNA</button>
+    <button data-page="services" onclick="showPage('services')">USLUGE</button>
+    <button data-page="gallery" onclick="showPage('gallery')">RADOVI</button>
+    <button data-page="about" onclick="showPage('about')">O NAMA</button>
+    <button data-page="contact" onclick="showPage('contact')">KONTAKT</button>
+  </nav>
+
+  <a class="header-contact" href="tel:+38761745304">
+    <span>☎ 061 745 304</span>
+  </a>
+
+</header>
+
+<main>
+
+<!-- POČETNA -->
+
+<section class="page active" id="home">
+
+  <div class="home-layout">
+
+    <div class="hero">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">PRECIZNOST. KVALITET. SAVRŠENSTVO.</div>
+
+        <h1>
+          VRATIMO<br>
+          VAŠEM AUTU<br>
+          <span class="red">PRAVI SJAJ.</span>
+        </h1>
+
+        <p class="hero-description">
+          Profesionalna autolakirerska i limarska usluga
+          u Mostaru. Svaki detalj obrađujemo s preciznošću.
+          Vaš automobil zaslužuje savršen završni izgled.
+        </p>
+
+        <div class="buttons">
+          <button class="btn" onclick="showPage('services')">
+            NAŠE USLUGE →
+          </button>
+
+          <button class="btn btn-gold" onclick="showPage('contact')">
+            KONTAKT
+          </button>
+        </div>
+
+      </div>
+
+      <div class="car-stage">
+
+        <div class="car-photo car-before" id="carBefore"></div>
+        <div class="damage" id="damage"></div>
+        <div class="car-photo car-after" id="carAfter"></div>
+
+        <div class="car-caption">HERCEGOVINA • MOSTAR</div>
+
+        <div class="split-line" id="splitLine">
+          <div class="split-handle">↔</div>
+        </div>
+
+        <div class="side-label before-label">PRIJE / NEISPOLIRANO</div>
+        <div class="side-label after-label">POSLIJE / MIRROR FINISH</div>
+
+        <input
+          class="slider"
+          id="splitSlider"
+          type="range"
+          min="5"
+          max="95"
+          value="50"
+          aria-label="Povucite liniju za poređenje"
+        >
+
+      </div>
+
+    </div>
+
+    <div class="hero-bottom">
+      <span>HERCEGOVINA • MOSTAR</span>
+      <strong>QUALITY IS OUR SIGNATURE</strong>
+      <span>061 745 304</span>
+    </div>
+
+    <div class="service-strip">
+
+      <div class="strip-card">
+        <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c5c6a9?auto=format&fit=crop&w=700&q=80" alt="Lakiranje automobila">
+        <div>
+          <b>01</b>
+          <h3>AUTOLAKIRANJE</h3>
+          <p>Profesionalna završna obrada</p>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <img src="https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=700&q=80" alt="Limarski radovi">
+        <div>
+          <b>02</b>
+          <h3>LIMARIJA</h3>
+          <p>Obnova karoserije</p>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80" alt="Poliranje">
+        <div>
+          <b>03</b>
+          <h3>POLIRANJE</h3>
+          <p>Sjaj poput ogledala</p>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80" alt="Automobil">
+        <div>
+          <b>04</b>
+          <h3>NAŠI RADOVI</h3>
+          <p>Pogledaj galeriju</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page-footer">
+      <span>HERCEGOVINA © 2026</span>
+      <strong>AUTOLAKIRER I LIMARIJA</strong>
+      <span>MOSTAR, BiH</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- USLUGE -->
+
+<section class="page" id="services">
+
+  <div class="section-title">
+    <div class="eyebrow">ŠTA RADIMO</div>
+    <h2>NAŠE <span>USLUGE.</span></h2>
+    <p>Kompletna njega, popravak i obnova izgleda vašeg automobila.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <article class="service-card">
+      <div class="number">01</div>
+      <h3>AUTOLAKIRANJE</h3>
+      <p>Profesionalno lakiranje pojedinačnih dijelova i kompletnog vozila.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="number">02</div>
+      <h3>LIMARIJA</h3>
+      <p>Popravak udubljenja, oštećenja i deformacija karoserije.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="number">03</div>
+      <h3>POLIRANJE</h3>
+      <p>Uklanjanje sitnih ogrebotina i vraćanje dubokog sjaja laka.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="number">04</div>
+      <h3>PRIPREMA LAKA</h3>
+      <p>Temeljita priprema površina prije završnog lakiranja.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="number">05</div>
+      <h3>SANACIJA OŠTEĆENJA</h3>
+      <p>Obnova oštećenih dijelova i vraćanje urednog izgleda vozila.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="number">06</div>
+      <h3>ZAŠTITA LAKA</h3>
+      <p>Njega i zaštita površine za dugotrajniji sjaj i očuvan izgled.</p>
+    </article>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HERCEGOVINA © 2026</span>
+    <strong>NAŠE USLUGE</strong>
+    <span>MOSTAR, BiH</span>
+  </div>
+
+</section>
+
+<!-- GALERIJA -->
+
+<section class="page" id="gallery">
+
+  <div class="section-title">
+    <div class="eyebrow">PRECIZNOST U SVAKOM DETALJU</div>
+    <h2>NAŠI <span>RADOVI.</span></h2>
+    <p>Primjeri automobila, završne obrade i profesionalne njege.</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Automobil">
+      <span>OBNOVA LAKA</span>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Sportski automobil">
+      <span>POLIRANJE</span>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=85" alt="Automobil">
+      <span>DETAILING</span>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=900&q=85" alt="Automobil">
+      <span>LAKIRANJE</span>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=85" alt="Automobil">
+      <span>OBNOVA VOZILA</span>
+    </div>
+
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=85" alt="Automobil">
+      <span>ZAVRŠNA OBRADA</span>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HERCEGOVINA © 2026</span>
+    <strong>GALERIJA RADOVA</strong>
+    <span>MOSTAR, BiH</span>
+  </div>
+
+</section>
+
+<!-- O NAMA -->
+
+<section class="page" id="about">
+
+  <div class="section-title">
+    <div class="eyebrow">NAŠA FILOZOFIJA</div>
+    <h2>VIŠE OD <span>POSLA.</span></h2>
+    <p>Preciznost, odgovornost i posvećenost svakom automobilu.</p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-image"></div>
+
+    <div class="about-content">
+
+      <h3>DETALJI ČINE <span>RAZLIKU.</span></h3>
+
+      <p>
+        HERCEGOVINA je posvećena kvalitetnoj autolakirerskoj
+        i limarskoj obradi vozila u Mostaru.
+        <br><br>
+        Naš cilj je vratiti automobilu uredan, kvalitetan
+        i atraktivan izgled. Vjerujemo u preciznost,
+        pažljivu obradu i profesionalan pristup svakom projektu.
+      </p>
+
+      <div class="quality-list">
+
+        <div class="quality">
+          <strong>01</strong>
+          <span>Pažnja prema svakom detalju</span>
+        </div>
+
+        <div class="quality">
+          <strong>02</strong>
+          <span>Profesionalan pristup radu</span>
+        </div>
+
+        <div class="quality">
+          <strong>03</strong>
+          <span>Kvalitetna završna obrada</span>
+        </div>
+
+        <div class="quality">
+          <strong>04</strong>
+          <span>Zadovoljstvo klijenata</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HERCEGOVINA © 2026</span>
+    <strong>NAŠA PRIČA</strong>
+    <span>MOSTAR, BiH</span>
+  </div>
+
+</section>
+
+<!-- KONTAKT -->
+
+<section class="page" id="contact">
+
+  <div class="section-title">
+    <div class="eyebrow">STUPITE U KONTAKT</div>
+    <h2>VAŠ AUTO. <span>NAŠ POSAO.</span></h2>
+    <p>Kontaktirajte nas i dogovorite pregled vašeg vozila.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+
+      <h3>HERCEGOVINA.</h3>
+
+      <div class="contact-row">
+        <small>TELEFON</small>
+        <strong>061 745 304</strong>
+      </div>
+
+      <div class="contact-row">
+        <small>LOKACIJA</small>
+        <strong>Mostar, Bosna i Hercegovina</strong>
+      </div>
+
+      <div class="contact-row">
+        <small>DJELATNOST</small>
+        <strong>Autolakirer i limarija</strong>
+      </div>
+
+    </div>
+
+    <div class="contact-card">
+
+      <h3>POVEŽIMO SE.</h3>
+
+      <p class="contact-note">
+        Za informacije, procjenu i dogovor oko popravke,
+        kontaktirajte nas direktno.
+      </p>
+
+      <div class="contact-buttons">
+
+        <a class="btn" href="tel:+38761745304">
+          ☎ POZOVITE NAS
+        </a>
+
+        <a class="btn btn-gold"
+           href="https://wa.me/38761745304"
+           target="_blank"
+           rel="noopener">
+          WHATSAPP →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HERCEGOVINA © 2026</span>
+    <strong>061 745 304</strong>
+    <span>MOSTAR, BiH</span>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+
+/* PROMJENA SEKCIJA */
+
+function showPage(id) {
+
+  const selected = document.getElementById(id);
+
+  if(!selected) return;
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+    page.scrollTop = 0;
+  });
+
+  selected.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.page === id
+    );
+  });
+
+  history.replaceState(null,'','#'+id);
+}
+
+/* OTVARANJE SEKCIJE PREKO LINKA */
+
+window.addEventListener('load', () => {
+  const page = location.hash.replace('#','');
+
+  if(page && document.getElementById(page)) {
+    showPage(page);
+  }
+});
+
+/* ANIMACIJA PRIJE / POSLIJE */
+
+const slider = document.getElementById('splitSlider');
+const before = document.getElementById('carBefore');
+const after = document.getElementById('carAfter');
+const damage = document.getElementById('damage');
+const line = document.getElementById('splitLine');
+
+let position = 50;
+let direction = 1;
+let userInteracting = false;
+let animationTimer;
+
+function updateSplit(value) {
+
+  position = Number(value);
+
+  before.style.clipPath =
+    `inset(0 ${100-position}% 0 0)`;
+
+  damage.style.clipPath =
+    `inset(0 ${100-position}% 0 0)`;
+
+  after.style.clipPath =
+    `inset(0 0 0 ${position}%)`;
+
+  line.style.left = position + '%';
+
+  slider.value = position;
+}
+
+/* Ručno pomjeranje */
+
+slider.addEventListener('pointerdown', () => {
+  userInteracting = true;
+  clearTimeout(animationTimer);
+});
+
+slider.addEventListener('pointerup', () => {
+  animationTimer = setTimeout(() => {
+    userInteracting = false;
+  },2500);
+});
+
+slider.addEventListener('input', event => {
+  updateSplit(event.target.value);
+});
+
+/* Automatska animacija */
+
+function animateSplit() {
+
+  if(!userInteracting) {
+
+    position += direction * 0.12;
+
+    if(position >= 58 || position <= 42) {
+      direction *= -1;
+    }
+
+    updateSplit(position);
+  }
+
+  requestAnimationFrame(animateSplit);
+}
+
+updateSplit(50);
+requestAnimationFrame(animateSplit);
+
+</script>
+
+</body>
+</html>
